@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Chat</title>
+  <link rel="stylesheet" href="/comum/estilo.css">
+  <link rel="stylesheet" href="/usuario.css">
+</head>
+<body>
+  <header class="topo">
+    <h1 id="titulo">Chat<small>Todas as mensagens passam pelo Espiao</small></h1>
+    <span id="status" class="badge">Desconectado</span>
+  </header>
+  <main>
+    <section class="cartao conversa">
+      <div id="mensagens" class="mensagens"><div class="vazio">Nenhuma mensagem ainda. Diga ola!</div></div>
+      <form id="form" class="envio">
+        <input id="texto" type="text" placeholder="Digite sua mensagem e tecle Enter" autocomplete="off" autofocus>
+        <button class="principal" id="enviar" disabled>Enviar</button>
+      </form>
+    </section>
+    <aside class="cartao">
+      <h2>Online (<span id="qtd">0</span>)</h2>
+      <ul id="online" class="online"></ul>
+    </aside>
+  </main>
+  <script src="/usuario.js"></script>
+</body>
+</html>

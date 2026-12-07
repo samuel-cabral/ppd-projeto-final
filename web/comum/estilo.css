@@ -1,0 +1,58 @@
+/* Estilo compartilhado pelas telas: cores, topo, cartoes, badges e chips. */
+:root {
+  --fundo: #f1f4f9;
+  --cartao: #ffffff;
+  --borda: #e2e8f0;
+  --texto: #1e293b;
+  --suave: #64748b;
+  --azul: #2563eb;
+  --azul-claro: #dbeafe;
+  --verde: #16a34a;
+  --verde-claro: #dcfce7;
+  --vermelho: #dc2626;
+  --vermelho-claro: #fee2e2;
+  --amarelo-claro: #fef08a;
+  --raio: 14px;
+}
+* { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; }
+body {
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  background: var(--fundo);
+  color: var(--texto);
+  display: flex;
+  flex-direction: column;
+}
+header.topo {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 14px 22px; background: var(--cartao); border-bottom: 1px solid var(--borda);
+}
+header.topo h1 { font-size: 18px; margin: 0; }
+header.topo small { color: var(--suave); display: block; font-weight: 400; font-size: 12px; margin-top: 2px; }
+.badge {
+  display: inline-flex; align-items: center; gap: 6px; padding: 4px 12px;
+  border-radius: 999px; font-size: 13px; font-weight: 600;
+  background: var(--vermelho-claro); color: var(--vermelho);
+}
+.badge::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
+.badge.ok { background: var(--verde-claro); color: var(--verde); }
+.cartao { background: var(--cartao); border: 1px solid var(--borda); border-radius: var(--raio); }
+.cartao h2 {
+  margin: 0; padding: 12px 16px; font-size: 12px; text-transform: uppercase;
+  letter-spacing: .06em; color: var(--suave); border-bottom: 1px solid var(--borda);
+}
+.vazio { color: var(--suave); text-align: center; padding: 28px 12px; font-size: 14px; }
+.chip {
+  display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px;
+  border-radius: 999px; background: var(--azul-claro); color: var(--azul); font-size: 13px; font-weight: 600;
+}
+.chip button { border: 0; background: none; color: inherit; cursor: pointer; font-size: 15px; padding: 0; line-height: 1; }
+input[type=text] {
+  font: inherit; padding: 10px 14px; border: 1px solid var(--borda); border-radius: 10px; outline: none;
+}
+input[type=text]:focus { border-color: var(--azul); box-shadow: 0 0 0 3px var(--azul-claro); }
+button.principal {
+  font: inherit; font-weight: 600; padding: 10px 18px; border: 0; border-radius: 10px;
+  background: var(--azul); color: #fff; cursor: pointer;
+}
+button.principal:disabled { background: #94a3b8; cursor: not-allowed; }

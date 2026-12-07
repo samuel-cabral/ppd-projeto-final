@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mediador | Alertas</title>
+  <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+  <header class="topo">
+    <div class="marca">
+      <span class="logo">M</span>
+      <div>
+        <h1>Mediador</h1>
+        <p>Alertas recebidos do MOM (topico <code>chat.#</code>)</p>
+      </div>
+    </div>
+    <div class="status">
+      <span class="contador"><strong id="contador">0</strong> alertas</span>
+      <span id="conexao" class="pilula offline"><i></i><span>conectando...</span></span>
+      <button id="btn-notif" class="botao" type="button">Ativar notificacoes</button>
+    </div>
+  </header>
+
+  <main>
+    <p id="vazio" class="vazio">Nenhum alerta ainda. Quando um usuario escrever uma palavra suspeita, ela aparece aqui.</p>
+    <ul id="lista" class="lista"></ul>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

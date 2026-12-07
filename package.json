@@ -1,0 +1,33 @@
+{
+  "name": "ppd-projeto-final",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Monitoramento de mensagens de chat: Sockets + RPC + MOM (PPD Projeto Final, IFCE)",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "start": "node scripts/start.mjs",
+    "infra": "docker compose up -d --wait",
+    "mom": "node --import tsx src/mom/index.ts",
+    "mediador": "node --import tsx src/mediador/index.ts",
+    "espiao": "node --import tsx src/espiao/index.ts",
+    "usuario": "node --import tsx src/usuario/index.ts",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "test:e2e": "node --import tsx scripts/e2e.ts"
+  },
+  "dependencies": {
+    "amqplib": "^0.10.4",
+    "tsx": "^4.19.0",
+    "ws": "^8.18.0"
+  },
+  "devDependencies": {
+    "@types/amqplib": "^0.10.5",
+    "@types/node": "^22.5.0",
+    "@types/ws": "^8.5.12",
+    "typescript": "^5.5.4",
+    "vitest": "^2.0.5"
+  },
+  "packageManager": "pnpm@10.5.2",
+  "pnpm": { "onlyBuiltDependencies": ["esbuild"] }
+}
