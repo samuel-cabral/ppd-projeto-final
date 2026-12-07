@@ -1,16 +1,16 @@
 /**
- * Mini-runtime de RPC (JSON-RPC 2.0), o mesmo arquivo no navegador e no servidor.
+ * Mini-runtime de RPC (JSON-RPC 2.0): o espiao chama, o servidor do MOM atende.
  *
  * E o equivalente ao que o Java RMI gera sozinho:
  * - o STUB (`peer.stub`) e um objeto falso com os metodos da interface remota.
- *   Chamar `stub.move(...)` vira uma mensagem `{ jsonrpc, id, method, params }`
+ *   Chamar `stub.publicarSuspeita(...)` vira uma mensagem `{ jsonrpc, id, method, params }`
  *   e devolve uma Promise que resolve quando a resposta com o mesmo `id` chegar.
  * - o SKELETON e o `receive`: le a mensagem, acha o metodo local pelo nome,
  *   executa e devolve `{ id, result }` ou `{ id, error }`.
  *
- * O peer nao sabe o que e WebSocket: recebe uma funcao `send` e e alimentado
+ * O peer nao sabe o que e TCP: recebe uma funcao `send` e e alimentado
  * por `receive`. O transporte fica de fora, como o TCP fica de fora no RMI.
- * Ver docs/08-rpc.md.
+ * Aqui o transporte e um socket TCP com uma mensagem JSON por linha (linhas.ts).
  */
 
 /** Toda operacao remota recebe UM objeto de parametros (ou nenhum). */
@@ -47,7 +47,7 @@ export const RPC = {
   INVALID_REQUEST: -32600,
   METHOD_NOT_FOUND: -32601,
   INVALID_PARAMS: -32602,
-  /** Faixa -32000..-32099 e livre para a aplicacao: erro de regra do jogo. */
+  /** Faixa -32000..-32099 e livre para a aplicacao: erro de regra de negocio. */
   APP_ERROR: -32000,
 } as const;
 
